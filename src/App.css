@@ -1,0 +1,144 @@
+/* Стилі компонентів акордеону (App, Question) */
+
+/* =========================
+   Контейнер (біла картка)
+   ========================= */
+.container {
+    width: 100%;
+    max-width: 920px;
+    background: var(--clr-white);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow-dark);
+}
+
+.container h3 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    text-transform: capitalize;
+    margin-bottom: 2rem;
+}
+
+/* =========================
+   Окреме питання
+   ========================= */
+.question {
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--clr-grey-light);
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+}
+
+.question:hover {
+    border-color: var(--clr-pink-light);
+    box-shadow: 0 8px 20px rgba(75, 20, 91, 0.15);
+}
+
+.question:last-child {
+    margin-bottom: 0;
+}
+
+.question header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.question h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+.question p {
+    color: var(--clr-grey);
+    padding-top: 0.75rem;
+}
+
+/* =========================
+   Кнопка «+» / «−»
+   ========================= */
+.btn {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--clr-pink-light);
+    color: var(--clr-pink);
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--clr-pink);
+    color: var(--clr-white);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--clr-pink);
+    outline-offset: 2px;
+}
+
+/* =========================
+   Анімація появи відповіді
+   ========================= */
+.answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.answer.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.answer-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* =========================
+   Адаптивність
+   ========================= */
+@media screen and (min-width: 992px) {
+    .container {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 2rem;
+        padding: 3rem;
+    }
+    .container h3 {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 1.75rem 1.25rem;
+    }
+    .container h3 {
+        font-size: 1.3rem;
+    }
+    .question {
+        padding: 1rem;
+    }
+    .question h4 {
+        font-size: 0.9rem;
+    }
+}
